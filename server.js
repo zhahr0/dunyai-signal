@@ -227,6 +227,7 @@ setInterval(() => {
   for (const ws of wss.clients) { if (!ws.isAlive) { ws.terminate(); continue; } ws.isAlive = false; ws.ping(); }
   for (const [k, v] of recent) if (Date.now() - v > 120000) recent.delete(k);
   for (const [k, v] of pendingCalls) if (Date.now() - v.ts > 60000) pendingCalls.delete(k);
+  for (const id of [...queue]) { const u = chat.get(id); if (u && u.searching) cfind(u); } // retry waiting users
   for (const u of chat.values()) send(u.ws, { t: "online", n: chat.size });
 }, 15000);
 
